@@ -1,45 +1,33 @@
-# taf-biser
+# BISER
 
-TAFFISH wrapper for [BISER](https://github.com/0xTCG/biser), a tool for
-detecting and decomposing segmental duplications in one or more genome
-assemblies.
+BISER detects and decomposes segmental duplications in one or more genome assemblies.
 
-This repository packages upstream BISER 1.4 as a TAFFISH tool app. It exposes
-upstream `biser` through a versioned TAFFISH entry point while keeping BISER,
-Python dependencies, Samtools, and HTSlib inside a portable Debian 12 container
-image.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-This release currently publishes a `linux/amd64` container image. Native arm64
-support is not declared because upstream BISER 1.4 is distributed on PyPI as an
-x86_64 wheel, and rebuilding the Codon component for arm64 requires additional
-upstream-source patching and validation.
+**TAFFISH Tool** · `biser` · `1.4-r2` · [Upstream](https://github.com/0xTCG/biser) · [TAFFISH Hub](https://taffish.github.io/en/apps/biser/1.4-r2/)
 
-For Docker and Podman, `src/main.taf` declares `--platform linux/amd64`, so
-Apple Silicon or other arm64 hosts can use normal Docker/Podman amd64 emulation
-without setting a global platform variable for every run. This is emulation,
-not native arm64 support; Apptainer compatibility depends on the host and site
-configuration.
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`.
 
 ```sh
 taf update
-taf install biser
-```
-
-Install the exact release:
-
-```sh
 taf install biser 1.4-r2
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Use a soft-masked `genome.fa` with its matching `genome.fa.fai` index. Choose an unused output prefix.
 
 ```sh
-taf install --from .
+taf-biser-v1.4-r2 biser -o output -t 8 genome.fa
 ```
+
+Look for segmental duplication results under the `output` prefix in the working directory.
 
 ## Usage
 
@@ -106,7 +94,73 @@ taf-biser biser --help
 taf-biser biser --version
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-biser-v1.4-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/biser/1.4-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+BISER accepts one or more indexed genome FASTA files and works best with soft-masked assemblies. The output name is a prefix for the result files. Temporary files can use a separate directory.
+
+## Technical Details
+
+Release: [v1.4-r2](https://github.com/taffish/biser/tree/v1.4-r2) · [Package manifest](https://github.com/taffish/biser/blob/68beed347d1e1e3eb5e4dcc058d8d9f0f5ad35aa/taffish.toml) · Image: `ghcr.io/taffish/biser:1.4-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [BISER](https://github.com/0xTCG/biser), a tool for
+detecting and decomposing segmental duplications in one or more genome
+assemblies.
+
+This repository packages upstream BISER 1.4 as a TAFFISH tool app. It exposes
+upstream `biser` through a versioned TAFFISH entry point while keeping BISER,
+Python dependencies, Samtools, and HTSlib inside a portable Debian 12 container
+image.
+
+This release currently publishes a `linux/amd64` container image. Native arm64
+support is not declared because upstream BISER 1.4 is distributed on PyPI as an
+x86_64 wheel, and rebuilding the Codon component for arm64 requires additional
+upstream-source patching and validation.
+
+For Docker and Podman, `src/main.taf` declares `--platform linux/amd64`, so
+Apple Silicon or other arm64 hosts can use normal Docker/Podman amd64 emulation
+without setting a global platform variable for every run. This is emulation,
+not native arm64 support; Apptainer compatibility depends on the host and site
+configuration.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install biser
+```
+
+Install the exact release:
+
+```sh
+taf install biser 1.4-r2
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: biser
@@ -117,7 +171,10 @@ image: ghcr.io/taffish/biser:1.4-r2
 platforms: linux/amd64
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It compiles HTSlib
 1.23.1 and Samtools 1.23.1 from upstream release tarballs in a builder stage,
@@ -166,15 +223,10 @@ available, that the packaged BISER command reports version 1.4, that the
 bundled Samtools/HTSlib versions are pinned, and that `samtools faidx` can
 create a FASTA index.
 
-## Upstream
+</details>
 
-- Project: BISER
-- Source: <https://github.com/0xTCG/biser>
-- PyPI: <https://pypi.org/project/biser/>
-- Documentation: <https://github.com/0xTCG/biser#readme>
-- Upstream license: MIT
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -189,6 +241,28 @@ docker run --rm --platform linux/amd64 ghcr.io/taffish/biser:1.4-r2 biser --vers
 docker run --rm --platform linux/amd64 ghcr.io/taffish/biser:1.4-r2 samtools --version
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
+
+- Project: BISER
+- Source: <https://github.com/0xTCG/biser>
+- PyPI: <https://pypi.org/project/biser/>
+- Documentation: <https://github.com/0xTCG/biser#readme>
+- Upstream license: MIT
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. BISER, Samtools,
 HTSlib, and third-party runtime components are distributed under their own
 upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
