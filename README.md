@@ -8,6 +8,10 @@ BISER detects and decomposes segmental duplications in one or more genome assemb
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**BISER 1.4** provides `biser` for detecting and decomposing segmental duplications in genome assemblies. The same launcher can select `samtools` 1.23.1 for FASTA indexing. This release has a Linux amd64 image only.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
