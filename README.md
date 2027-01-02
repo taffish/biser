@@ -8,7 +8,7 @@ BISER is developed by the [BISER project](https://github.com/0xTCG/biser). [TAFF
 
 **TAFFISH Tool** · `biser` · `1.4-r2`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/biser/1.4-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/biser/1.4-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/biser) and [GHCR](https://github.com/taffish/biser/pkgs/container/biser).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
