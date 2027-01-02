@@ -2,9 +2,14 @@
 
 BISER detects and decomposes segmental duplications in one or more genome assemblies.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+BISER is developed by the [BISER project](https://github.com/0xTCG/biser). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `biser` · `1.4-r2` · [Upstream](https://github.com/0xTCG/biser) · [TAFFISH Hub](https://taffish.github.io/en/apps/biser/1.4-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `biser` · `1.4-r2`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/biser/1.4-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/biser) and [GHCR](https://github.com/taffish/biser/pkgs/container/biser).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
